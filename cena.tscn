@@ -1,0 +1,432 @@
+[gd_scene format=3 uid="uid://chqhy4wagj01h"]
+
+[ext_resource type="Script" uid="uid://072ywmggq8bc" path="res://personagem.gd" id="1_fwo5d"]
+[ext_resource type="AudioStream" uid="uid://b2h4l4rtfi6ro" path="res://pistol-shot.mp3" id="2_kwde5"]
+[ext_resource type="PackedScene" uid="uid://od7u40lf72qv" path="res://joker_cubo.glb" id="2_mxkdn"]
+[ext_resource type="Texture2D" uid="uid://dhsafehjandcw" path="res://download-removebg-preview.png" id="3_mxkdn"]
+[ext_resource type="Texture2D" uid="uid://dp3bxlhv5kav4" path="res://p3r.jpg" id="3_w1627"]
+[ext_resource type="AudioStream" uid="uid://o10xp52o22oj" path="res://pump-shotgun-fortnite-loud.mp3" id="3_xg2rw"]
+[ext_resource type="Texture2D" uid="uid://uhp3guxnt1tp" path="res://download (1).png" id="4_828d7"]
+[ext_resource type="AudioStream" uid="uid://jxba7e0eb6yq" path="res://12g-pumpfull.mp3" id="4_itvv1"]
+[ext_resource type="Texture2D" uid="uid://c7ciy8malb73x" path="res://chao.png" id="4_w1627"]
+[ext_resource type="AudioStream" uid="uid://bg1cqeqo6l3t5" path="res://fahhhhhhhhhhhhhh.mp3" id="5_xg2rw"]
+[ext_resource type="PackedScene" uid="uid://c0a17ibfjfoow" path="res://enemy.tscn" id="7_yan1i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c3sxu"]
+size = Vector3(1, 1.9472656, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yan1i"]
+albedo_texture = ExtResource("3_w1627")
+
+[sub_resource type="Animation" id="Animation_w1627"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.54735255, -0.23149085, -0.9037216)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("reload:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.02557373, -1.3385043, -0.66858387)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../SomReload:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../SomSpread:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../SomTiro:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath(".:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_itvv1"]
+resource_name = "equipar"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.547, -0.731, -0.626), Vector3(0.547, -0.231, -0.904)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.710349, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_xg2rw"]
+resource_name = "guardar"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.54735255, -0.23149085, -0.9037216), Vector3(0.547, -0.731, -0.626)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.71089005, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_wjoo6"]
+resource_name = "shoot"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.547, -0.23, -0.904), Vector3(0.547, -0.23, -0.82), Vector3(0.54735255, -0.23149085, -0.90362334)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../SomTiro:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ni2lo"]
+resource_name = "spread_shoot"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26, 0.43),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.547, -0.23, -0.904), Vector3(0.547, -0.23000002, -0.71229196), Vector3(0.547, -0.23, -0.904)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.43),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.21642083, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("reload:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5, 0.76666665, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.02557373, -1.3385043, -0.66858387), Vector3(0.02557373, -1.3385043, -0.08278322), Vector3(0.02557373, -1.3385043, -0.6501055)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../SomReload:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../SomSpread:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w1627"]
+_data = {
+&"RESET": SubResource("Animation_w1627"),
+&"equipar": SubResource("Animation_itvv1"),
+&"guardar": SubResource("Animation_xg2rw"),
+&"shoot": SubResource("Animation_wjoo6"),
+&"spread_shoot": SubResource("Animation_ni2lo")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ni2lo"]
+albedo_texture = ExtResource("4_w1627")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yan1i"]
+size = Vector3(43.24292, 1, 52.197998)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kwde5"]
+albedo_texture = ExtResource("4_w1627")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_c3sxu"]
+data = PackedVector3Array(-9.3992, -0.5, 10.495224, -9.3992, -0.5, -10.495224, -9.3992, 0.5, -10.495224, 9.3992, -0.5, -10.495224, -9.3992, -0.5, -10.495224, -9.3992, -0.5, 10.495224, -9.3992, 0.5, -10.495224, -9.3992, -0.5, -10.495224, 9.3992, -0.5, -10.495224, -9.3992, 0.5, -10.495224, -9.3992, 0.5, 10.495224, -9.3992, -0.5, 10.495224, -9.3992, -0.5, 10.495224, -9.3992, 0.5, 10.495224, 9.3992, 0.5, 10.495224, 9.3992, 0.5, 10.495224, -9.3992, 0.5, 10.495224, -9.3992, 0.5, -10.495224, -9.3992, -0.5, 10.495224, 9.3992, -0.5, 10.495224, 9.3992, -0.5, -10.495224, 9.3992, 0.5, 10.495224, 9.3992, -0.5, 10.495224, -9.3992, -0.5, 10.495224, 9.3992, -0.5, -10.495224, 9.3992, -0.5, 10.495224, 9.3992, 0.5, 10.495224, 9.3992, -0.5, -10.495224, 9.3992, 0.5, -10.495224, -9.3992, 0.5, -10.495224, -9.3992, 0.5, -10.495224, 9.3992, 0.5, -10.495224, 9.3992, 0.5, 10.495224, 9.3992, 0.5, 10.495224, 9.3992, 0.5, -10.495224, 9.3992, -0.5, -10.495224)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1627"]
+albedo_texture = ExtResource("4_828d7")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_828d7"]
+data = PackedVector3Array(-0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5)
+
+[node name="cena" type="Node3D" unique_id=617350682]
+
+[node name="personagem" type="CharacterBody3D" parent="." unique_id=370944139]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 1.5352497, 0.36685705)
+script = ExtResource("1_fwo5d")
+
+[node name="SomTiro" type="AudioStreamPlayer3D" parent="personagem" unique_id=814539534]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 1.3582975)
+stream = ExtResource("2_kwde5")
+
+[node name="SomSpread" type="AudioStreamPlayer3D" parent="personagem" unique_id=1675978217]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0.3323632, 0.9038429, -2.7715068)
+stream = ExtResource("3_xg2rw")
+max_db = -0.02
+
+[node name="SomReload" type="AudioStreamPlayer3D" parent="personagem" unique_id=1413304396]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+stream = ExtResource("4_itvv1")
+
+[node name="Somkill" type="AudioStreamPlayer3D" parent="personagem" unique_id=378579733]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 0, 0)
+stream = ExtResource("5_xg2rw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="personagem" unique_id=1908430362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.050962925, 0.6033392, -1.243967)
+shape = SubResource("BoxShape3D_c3sxu")
+
+[node name="camera" type="Camera3D" parent="personagem" unique_id=1963732080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27552724, 1.6657281, -1.4020588)
+
+[node name="joker_cubo" parent="personagem/camera" unique_id=1523426792 instance=ExtResource("2_mxkdn")]
+transform = Transform3D(0.23747623, 0, 0, 0, 0.28707787, 0, 0, 0, 0.37586257, 0.54735255, -0.23149085, -0.9037216)
+visible = false
+
+[node name="reload" type="CSGBox3D" parent="personagem/camera/joker_cubo" unique_id=1698419308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02557373, -1.3385043, -0.66858387)
+size = Vector3(2.1156006, 0.71435547, 0.6434326)
+material = SubResource("StandardMaterial3D_yan1i")
+
+[node name="anim" type="AnimationPlayer" parent="personagem/camera/joker_cubo" unique_id=1811571422]
+libraries/ = SubResource("AnimationLibrary_w1627")
+
+[node name="DirectionalLight3D" type="OmniLight3D" parent="." unique_id=749994677]
+transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, 5.9493027, 14.759797, 0)
+light_energy = 2.426
+omni_range = 104.390625
+
+[node name="DirectionalLight3D2" type="OmniLight3D" parent="." unique_id=210041502]
+transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -27.031086, 14.759797, 0)
+light_energy = 2.426
+omni_range = 104.390625
+
+[node name="DirectionalLight3D3" type="OmniLight3D" parent="." unique_id=1361406659]
+transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -27.031086, 14.759797, 34.264412)
+light_energy = 2.426
+omni_range = 104.390625
+
+[node name="DirectionalLight3D4" type="OmniLight3D" parent="." unique_id=2096889279]
+transform = Transform3D(1, 0, 0, 0, 0.9998477, -0.017452406, 0, 0.017452406, 0.9998477, -27.031086, 14.759797, -38.38844)
+light_energy = 2.426
+omni_range = 104.390625
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=521058138]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1438263785]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.0
+offset_top = -74.0
+offset_right = 86.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_mxkdn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=902534386]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=339008546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1547394, 0, 3.5473442)
+use_collision = true
+size = Vector3(43.155792, 1, 51.827446)
+material = SubResource("StandardMaterial3D_ni2lo")
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=666384798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9902954, 0, 3.5539093)
+shape = SubResource("BoxShape3D_yan1i")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="StaticBody3D" unique_id=1168235543]
+transform = Transform3D(-0.008848712, 0.99996084, 0, -0.99996084, -0.008848712, 0, 0, 0, 1, -9.034924, -1.4079343, -2.911789)
+use_collision = true
+size = Vector3(18.7984, 1, 20.990448)
+material = SubResource("StandardMaterial3D_kwde5")
+
+[node name="CSGBakedCollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=1182062140]
+transform = Transform3D(-0.008848712, 0.99996084, 0, -0.99996084, -0.008848712, 0, 0, 0, 1, -9.034924, -1.4079343, -2.911789)
+shape = SubResource("ConcavePolygonShape3D_c3sxu")
+
+[node name="vasco_cubo" type="CSGBox3D" parent="StaticBody3D" unique_id=1763548460]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2035198, -8.5187645)
+use_collision = true
+material = SubResource("StandardMaterial3D_w1627")
+
+[node name="CSGBakedCollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=1956939428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2035198, -8.5187645)
+shape = SubResource("ConcavePolygonShape3D_828d7")
+
+[node name="enemy" parent="." unique_id=1785181321 instance=ExtResource("7_yan1i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.369086, 10.768356, -0.44846153)
+
+[node name="enemy2" parent="." unique_id=2025836191 instance=ExtResource("7_yan1i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.922739, 3.5233195, 12.145912)
+
+[node name="enemy3" parent="." unique_id=442452656 instance=ExtResource("7_yan1i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.922739, 5.575183, 8.372541)
+
+[node name="enemy4" parent="." unique_id=1610124072 instance=ExtResource("7_yan1i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7603514, 2.8911898, 19.400103)
+
+[node name="enemy5" parent="." unique_id=222332885 instance=ExtResource("7_yan1i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.060905, 2.8468173, 16.514294)
+
+[node name="enemy6" parent="." unique_id=1046870181 instance=ExtResource("7_yan1i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.922739, 8.229369, -10.970049)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dpcoe56q2h3e1"]
+
+[ext_resource type="Texture2D" uid="uid://cw173try6m1h0" path="res://vasco_decal.jpg" id="1_7alge"]
+
+[node name="bullethole_sprite" type="Sprite3D" unique_id=727682169]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+shaded = true
+texture = ExtResource("1_7alge")
